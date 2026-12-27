@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body>
+  <header class="w{% unless page.url == '/' %} mini{% endunless %}">
+    <canvas id="scene" role="img" aria-label="Pixel farm with cows, sheep and chickens"></canvas>
+    {% include navbar.html %}
+    {%- if page.url == '/' %}
+    {% include landing.html %}
+    {%- endif %}
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/ladang.js' | relative_url }}"></script>
+  {% include analytics.html %}
+  {%- if site.buymeacoffee.enabled == true -%}
+    <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="{{ site.buymeacoffee.username }}" data-description="{{ site.buymeacoffee.description }}" data-message="{{ site.buymeacoffee.message }}" data-color="{{ site.buymeacoffee.color }}" data-position="Right" data-x_margin="16" data-y_margin="16"></script>
+  {%- endif %}
+</body>
+</html>

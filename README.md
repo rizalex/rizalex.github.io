@@ -16,18 +16,19 @@
 
 Welcome! I'm **ZAL**, an Indonesian cybersecurity professional (blue-team defense, cloud security, SecOps/DFIR) sharing knowledge and tools from the digital frontier.
 
-This repo is content + configuration only — the layout comes from the remote Jekyll theme [`yousinix/portfolYOU`](https://yousinix.github.io/portfolYOU/) (Bootstrap 4). There is no custom CSS/JS; interactive pages use vanilla JS inline.
+The look is a local theme called **Ladang**: a pixel farm in the spirit of Stardew Valley, layered over the remote Jekyll theme [`yousinix/portfolYOU`](https://yousinix.github.io/portfolYOU/). All pixel art is original and drawn in code; no game assets are used.
 
 ---
 
 ## 🛠 Features
 
-- **Landing, Projects, Blog, About** pages (theme-driven, dark-mode toggle included)
+- **Living farm header**: four seasons with their own crops, wandering cows, sheep and chickens (click to pet), day and night
+- **Landing, Projects, Blog, About** pages, light/dark toggle that follows the system by default
 - **Blog auto-sync from Medium** — daily import via GitHub Actions ([medium-import.yml](.github/workflows/medium-import.yml)), so new articles are written on Medium, not here
-- **Blog search + tags** (`pages/search.json`, `pages/tags.html`)
+- **Blog search + tags** (in-page filter on `/blog/`, `pages/tags.html`)
 - **Interactive Password Generator** project page (100% in-browser, `crypto.getRandomValues`)
 - **Link-out project cards** (GitHub, Medium, Rasa Medan, Ponten) via `external_url`
-- Blog grid fix + HTML-safe excerpts via local `_includes/blog/` overrides of the theme
+- HTML-safe blog excerpts, repeated Medium titles removed
 
 ---
 
@@ -36,10 +37,11 @@ This repo is content + configuration only — the layout comes from the remote J
 ```text
 .
 ├── _data/              # About page data: hard-skills, soft-skills, timeline, social-media
-├── _includes/blog/     # Local theme overrides: index.html (2-col grid), post-card.html (clean excerpts)
+├── _includes/          # Ladang theme partials (navbar, footer, cards, about, blog)
+├── _layouts/           # default, page, about, post
 ├── _posts/             # Blog posts — AUTO-GENERATED from Medium, do not edit by hand
 ├── _projects/          # Project cards (filename order = display order; external_url = link-out card)
-├── assets/             # Images only (me.jpg, myself.png)
+├── assets/             # css/ladang.css, js/ladang.js, js/theme.js, images
 ├── pages/              # Static pages: index, blog, projects, about, tags, 404, search.json
 ├── .github/workflows/  # Daily Medium → Jekyll import
 ├── _config.yml         # Site configuration (remote_theme, author, collections)

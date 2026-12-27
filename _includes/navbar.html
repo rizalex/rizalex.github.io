@@ -1,0 +1,18 @@
+{%- comment -%} Menu dari front matter pages/ (urut `weight`, kecuali `nav_exclude`).
+  Di beranda, tautan menuju bagian di halaman yang sama. {%- endcomment -%}
+{%- assign sections = 'projects,blog,about' | split: ',' -%}
+{%- assign html_pages = site.html_pages | sort: 'weight' -%}
+<nav aria-label="Main">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  {%- for item in html_pages -%}
+    {%- unless site.nav_exclude contains item.path -%}
+      {%- assign slug = item.title | slugify -%}
+      {%- if page.url == '/' and sections contains slug %}
+  <a href="#{{ slug }}">{{ item.title }}</a>
+      {%- else %}
+  <a href="{{ item.external_url | default: item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}{% if item.external_url and site.open_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor %}
+  <button class="tg" type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme"></button>
+</nav>

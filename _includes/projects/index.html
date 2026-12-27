@@ -1,0 +1,16 @@
+<div class="grid">
+  {%- for name in page.remote_projects -%}
+    {%- assign repo = site.github.public_repositories | where: 'name', name | first -%}
+    {%- if repo -%}
+      {% include projects/project-card.html url=repo.html_url name=repo.name desc=repo.description tools=repo.topics external=true %}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for project in site.projects -%}
+    {%- if project.external_url -%}
+      {% include projects/project-card.html url=project.external_url name=project.name desc=project.description tools=project.tools image=project.image external=true %}
+    {%- else -%}
+      {%- assign url = project.url | relative_url -%}
+      {% include projects/project-card.html url=url name=project.name desc=project.description tools=project.tools image=project.image external=false %}
+    {%- endif -%}
+  {%- endfor %}
+</div>

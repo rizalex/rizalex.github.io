@@ -1,0 +1,10 @@
+{%- assign groups = site.tags | sort -%}
+<h1>Tags</h1>
+{% for group in groups %}
+<h2 id="{{ group[0] | slugify }}">{{ group[0] }}</h2>
+<ul>
+  {%- for post in group[1] %}
+  <li><a href="{{ post.external_url | default: post.url | relative_url }}">{{ post.title }}</a>, {{ post.date | date_to_long_string }}</li>
+  {%- endfor %}
+</ul>
+{% endfor %}

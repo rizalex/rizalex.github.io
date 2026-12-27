@@ -1,0 +1,19 @@
+---
+layout: default
+permalink: /
+---
+
+<section class="w" id="projects" data-bg="grass">
+<h2>Projects</h2>
+{% include projects/index.html %}
+</section>
+<section class="w" id="blog" data-bg="soil">
+<h2>Blog</h2>
+{% include blog/index.html limit=3 %}
+<p class="more"><a class="btn-w" href="{{ '/blog/' | relative_url }}">Search all posts</a></p>
+</section>
+<section class="w" id="about" data-bg="wood">
+{% assign about = site.pages | where: 'url', '/about/' | first %}
+{% assign text = about.content | markdownify %}
+{% include about/index.html text=text %}
+</section>

@@ -1,0 +1,8 @@
+<h3>{{ include.title }}</h3>
+<ul>
+  {%- for skill in include.source %}
+  <li>{{ skill.name }}, {{ skill.percentage }}%
+    <div class="bar" aria-hidden="true">{% for i in (1..10) %}{% assign step = i | times: 10 %}<b{% if step <= skill.percentage %} class="on"{% endif %}></b>{% endfor %}</div>
+  </li>
+  {%- endfor %}
+</ul>

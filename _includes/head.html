@@ -1,0 +1,26 @@
+{%- comment -%} Override lokal head.html portfolYOU untuk tema Ladang. {%- endcomment -%}
+{%- assign title = page.title | default: site.title | escape -%}
+{%- if page.collection == 'projects' and page.name -%}{%- assign title = page.name | escape -%}{%- endif -%}
+{%- assign description = page.description | default: site.description | strip_html | strip_newlines | strip | truncate: 160 | escape -%}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ page.image | default: site.author.image }}">
+  <link rel="shortcut icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script>try { document.documentElement.dataset.s = localStorage.getItem('ladang-season') || 'spring' } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Nunito+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+  {%- if page.collection == 'projects' %}
+  {%- comment -%} Halaman proyek (mis. Password Generator) memakai komponen Bootstrap 4 + Font Awesome. {%- endcomment %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  {%- endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/ladang.css' | relative_url }}">
+</head>

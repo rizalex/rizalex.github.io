@@ -1,0 +1,17 @@
+<footer class="w" data-bg="rock">
+  <div class="links">
+    {%- for account in site.author -%}
+      {%- assign key = account[0] -%}
+      {%- assign service = site.data.social-media[key] -%}
+      {%- if service -%}
+        {%- case key -%}
+          {%- when 'github' -%}{%- assign label = 'GitHub' -%}
+          {%- when 'linkedin' -%}{%- assign label = 'LinkedIn' -%}
+          {%- when 'youtube' -%}{%- assign label = 'YouTube' -%}
+          {%- else -%}{%- assign label = key | capitalize -%}
+        {%- endcase %}
+    <a href="{{ service.url }}{{ account[1] }}"><small>{{ label }}</small>{{ account[1] }}</a>
+      {%- endif -%}
+    {%- endfor %}
+  </div>
+</footer>
