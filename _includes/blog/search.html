@@ -1,0 +1,6 @@
+<form class="find" role="search" onsubmit="return false">
+  <label for="search-input">Search posts</label>
+  <input id="search-input" type="search" autocomplete="off">
+  <a class="btn-w" href="{{ '/blog/tags' | relative_url }}">Tags</a>
+</form>
+<p id="search-empty" class="note" role="status" hidden>No posts match that search.</p>

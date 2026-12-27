@@ -1,7 +1,7 @@
-<div class="row mt-2">
-
-  {% for post in site.posts %}
+{%- comment -%} `limit` opsional: jumlah artikel terbaru yang ditampilkan. {%- endcomment -%}
+<div class="posts">
+  {%- assign limit = include.limit | default: 1000 -%}
+  {%- for post in site.posts limit: limit %}
     {% include blog/post-card.html %}
-  {% endfor %}
-  
+  {%- endfor %}
 </div>

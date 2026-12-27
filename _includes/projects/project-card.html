@@ -1,0 +1,10 @@
+<a class="pc" href="{{ include.url }}"{% if include.external and site.open_new_tab %} target="_blank" rel="noopener"{% endif %}>
+  {%- if include.image %}
+  <img src="{{ include.image }}" alt="{{ include.name | escape }} preview" loading="lazy">
+  {%- endif %}
+  <div>
+    <h3>{{ include.name }}</h3>
+    <p>{{ include.desc }}</p>
+    <ul class="tags">{% for tool in include.tools %}<li>{{ tool }}</li>{% endfor %}</ul>
+  </div>
+</a>

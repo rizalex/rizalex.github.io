@@ -1,0 +1,12 @@
+{%- comment -%} Dipakai beranda dan /about/. Teksnya ada di pages/about.md, datanya di _data/. {%- endcomment -%}
+<div class="ab">
+  <div>
+    {% assign tag = include.heading | default: 'h2' %}<{{ tag }}>About me</{{ tag }}>
+    <div class="paper">{{ include.text }}</div>
+  </div>
+  <div class="pn fr">
+    {% include about/skills.html title="Hard Skills" source=site.data.hard-skills %}
+    {% include about/skills.html title="Soft Skills" source=site.data.soft-skills %}
+    {% include about/timeline.html %}
+  </div>
+</div>

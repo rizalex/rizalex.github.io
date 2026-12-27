@@ -1,0 +1,20 @@
+{%- comment -%} Kotak dialog beranda. Nama & tagline diambil dari `description` di _config.yml:
+  isi tag <h3> = nama, sisanya = tagline. {%- endcomment -%}
+{%- assign intro = site.description | split: '</h3>' -%}
+<div class="sea fr" role="group" aria-label="Season">
+  <div class="ck"><span id="dy"></span><span id="tm"></span></div>
+  <button type="button" data-v="spring">Spring</button>
+  <button type="button" data-v="summer">Summer</button>
+  <button type="button" data-v="fall">Fall</button>
+  <button type="button" data-v="winter">Winter</button>
+</div>
+<div class="dlg fr">
+  <div>
+    <h1>{{ intro[0] | strip_html | strip }}</h1>
+    <p>{{ intro[1] | strip_html | strip }}</p>
+  </div>
+  <div class="por">
+    <img src="{{ '/assets/img/photo.jpg' | relative_url }}" width="640" height="635" alt="Illustrated portrait of {{ intro[0] | strip_html | strip }}">
+    <div class="nm">{{ site.author.name }}</div>
+  </div>
+</div>

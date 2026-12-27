@@ -1,0 +1,10 @@
+---
+layout: page
+---
+{%- assign words = content | number_of_words -%}
+{%- assign post_tags = page.tags | default: page.tag -%}
+<h1>{{ page.title }}</h1>
+<p class="meta">{{ page.date | date_to_long_string }}, {% if words < 360 %}less than 1 min read{% else %}{{ words | divided_by: 180 }} min read{% endif %}</p>
+<ul class="tags">{% for tag in post_tags %}<li><a href="{{ tag | slugify | prepend: '/blog/tags#' | relative_url }}">{{ tag }}</a></li>{% endfor %}</ul>
+<article>{% include blog/body.html html=content title=page.title %}</article>
+{% if page.comments %}{% include blog/disqus.html %}{% endif %}

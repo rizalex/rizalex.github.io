@@ -1,0 +1,13 @@
+{%- comment -%}
+  Isi artikel tanpa <h3> pembuka yang mengulang judul (kebiasaan impor Medium).
+  Dibandingkan lewat slugify karena Medium memakai jenis spasi yang berbeda.
+{%- endcomment -%}
+{%- assign opening = include.html | split: '</h3>' | first -%}
+{%- assign opening_slug = opening | strip_html | slugify -%}
+{%- assign title_slug = include.title | slugify -%}
+{%- if opening_slug == title_slug -%}
+  {%- assign opening = opening | append: '</h3>' -%}
+  {{ include.html | remove_first: opening }}
+{%- else -%}
+  {{ include.html }}
+{%- endif -%}

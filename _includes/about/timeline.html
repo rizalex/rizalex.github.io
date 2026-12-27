@@ -1,0 +1,7 @@
+{%- assign items = site.data.timeline | reverse -%}
+<h3>Timeline</h3>
+<ul>
+  {%- for item in items %}
+  <li><b>{{ item.title }}</b><br>{{ item.from }} – {{ item.to }}<br>{{ item.description }}</li>
+  {%- endfor %}
+</ul>
